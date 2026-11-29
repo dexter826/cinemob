@@ -11,6 +11,7 @@ import Skeleton from '@/shared/components/ui/skeleton';
 import { useDelayedSkeleton } from '@/shared/hooks/use-delayed-skeleton';
 import EmptyState from '@/shared/components/ui/empty-state';
 import { getTMDBImageUrl } from '@/shared/utils/tmdb';
+import { isImeComposing } from '@/shared/utils/ime';
 import { MESSAGES } from '@/constants/messages';
 import { Dialog, DialogBody } from '@/shared/components/ui/dialog';
 import { Button } from '@/shared/components/ui/button';
@@ -162,7 +163,7 @@ function AlbumSelectorModal({ isOpen, onClose, movie }: AlbumSelectorModalProps)
                 value={newAlbumName}
                 onChange={(e) => setNewAlbumName(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' && !creatingAlbum) {
+                  if (e.key === 'Enter' && !isImeComposing(e) && !creatingAlbum) {
                     e.preventDefault();
                     handleCreateAlbum();
                   }

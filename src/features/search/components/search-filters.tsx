@@ -2,12 +2,13 @@ import Spinner from '@/shared/components/ui/spinner';
 import LoadingStatus from '@/shared/components/ui/loading-status';
 import SearchField from '@/shared/components/ui/search-field';
 import Button from '@/shared/components/ui/button';
-import { useRef, useEffect } from 'react';
+import { useRef, useEffect, useState } from 'react';
 import { Search, FilterX, Star, Calendar, Film, Tv } from 'lucide-react';
 import Dropdown from '@/shared/components/ui/dropdown';
 import { TMDB_COUNTRY_OPTIONS } from '@/constants';
 import { TMDBMovieResult } from '@/types';
 import { getTMDBImageUrl, getMainTitleForTMDB } from '@/shared/utils/tmdb';
+import { isImeComposing } from '@/shared/utils/ime';
 import type { SearchSortBy, SearchFormFilters } from '../hooks/use-search';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { getPanelMotion } from '@/constants/animations';
@@ -24,6 +25,8 @@ interface SearchFiltersProps {
   handleSelectMovie: (movie: TMDBMovieResult) => void;
   isSearchMode: boolean;
 }
+
+const suggestionId = (index: number) => `search-suggestion-${index}`;
 
 function SearchFilters({
   filters,
@@ -44,8 +47,21 @@ function SearchFilters({
     (!isSearchMode && (filters.country !== '' || filters.sortBy !== 'popularity.desc'));
   const containerRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const reducedMotion = useReducedMotion() ?? false;
   const panelMotion = getPanelMotion(reducedMotion);
+  const [activeIndex, setActiveIndex] = useState(-1);
+  const clampedActiveIndex = activeIndex < suggestions.length ? activeIndex : -1;
+
+  useEffect(() => {
+    setActiveIndex(-1);
+  }, [suggestions, showSuggestions]);
+
+  const moveActive = (target: number) => {
+    const next = target < 0 ? -1 : Math.min(target, suggestions.length - 1);
+    setActiveIndex(next);
+    if (next >= 0) optionRefs.current[next]?.scrollIntoView({ block: 'nearest' });
+  };
 
   // Chỉ focus sẵn ô tìm kiếm trên desktop; mobile tránh bật keyboard ngay khi mở trang.
   useEffect(() => {
@@ -65,7 +81,7 @@ function SearchFilters({
   }, [setShowSuggestions]);
 
   return (
-    <div className="flex flex-col gap-3 sm:gap-4">
+    <search className="flex flex-col gap-3 sm:gap-4">
       <LoadingStatus>
         {isSuggesting ? 'Đang tìm gợi ý…' : showSuggestions ? `${suggestions.length} gợi ý.` : ''}
       </LoadingStatus>
@@ -78,6 +94,11 @@ function SearchFilters({
           aria-expanded={showSuggestions && suggestions.length > 0}
           aria-controls="search-suggestions"
           aria-autocomplete="list"
+          aria-activedescendant={
+            showSuggestions && clampedActiveIndex >= 0
+              ? suggestionId(clampedActiveIndex)
+              : undefined
+          }
           placeholder="Tìm kiếm phim hoặc series…"
           label="Tìm kiếm phim hoặc series"
           leadingIcon={isSuggesting ? <Spinner size={16} /> : undefined}
@@ -87,7 +108,24 @@ function SearchFilters({
           }}
           onChange={(next) => updateFilter('query', next)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') handleSearch();
+            if (isImeComposing(e)) return;
+            const listOpen = showSuggestions && suggestions.length > 0;
+            if (e.key === 'ArrowDown' && listOpen) {
+              e.preventDefault();
+              moveActive(clampedActiveIndex + 1);
+            } else if (e.key === 'ArrowUp' && listOpen) {
+              e.preventDefault();
+              moveActive(clampedActiveIndex - 1);
+            } else if (e.key === 'Escape' && listOpen) {
+              e.preventDefault();
+              setShowSuggestions(false);
+              setActiveIndex(-1);
+            } else if (e.key === 'Enter') {
+              const active =
+                listOpen && clampedActiveIndex >= 0 ? suggestions[clampedActiveIndex] : null;
+              if (active) handleSelectMovie(active);
+              else handleSearch();
+            }
           }}
           inputClassName="pr-24 sm:pr-28"
           endSlot={
@@ -110,7 +148,7 @@ function SearchFilters({
                 <div className="px-4 py-2 text-label-caps font-medium text-text-secondary border-b border-border-default dark:border-white/5 mb-1">
                   Gợi ý tìm kiếm
                 </div>
-                {suggestions.map((movie) => {
+                {suggestions.map((movie, index) => {
                   const title = getMainTitleForTMDB(movie);
                   const year = (movie.release_date || movie.first_air_date)?.split('-')[0];
                   const isTV =
@@ -119,11 +157,17 @@ function SearchFilters({
                   return (
                     <button
                       key={movie.id}
+                      id={suggestionId(index)}
+                      ref={(el) => {
+                        optionRefs.current[index] = el;
+                      }}
                       role="option"
-                      aria-selected={false}
+                      aria-selected={clampedActiveIndex === index}
                       onClick={() => handleSelectMovie(movie)}
                       aria-label={`Chọn phim “${title}”`}
-                      className="w-full flex items-center gap-3 px-4 py-2.5 hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-left group/item cursor-pointer"
+                      className={`w-full flex items-center gap-3 px-4 py-2.5 hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-left group/item cursor-pointer ${
+                        clampedActiveIndex === index ? 'bg-black/5 dark:bg-white/5' : ''
+                      }`}
                     >
                       <div className="w-10 h-14 rounded-poster overflow-hidden bg-black/5 shrink-0 border border-border-default dark:border-white/5">
                         <img
@@ -263,7 +307,7 @@ function SearchFilters({
           </Button>
         </div>
       )}
-    </div>
+    </search>
   );
 }
 

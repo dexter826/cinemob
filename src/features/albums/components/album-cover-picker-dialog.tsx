@@ -7,7 +7,7 @@ import { MESSAGES } from '@/constants/messages';
 import { getMainTitle } from '@/features/movies/utils/movie-utils';
 import { Dialog, DialogBody, DialogFooter } from '@/shared/components/ui/dialog';
 import { Button } from '@/shared/components/ui/button';
-import PosterCard from '@/features/movies/components/poster-card';
+import PosterCard, { POSTER_SIZES_FIVE_COL } from '@/features/movies/components/poster-card';
 
 const MAX_COVER_MOVIES = 3;
 
@@ -88,6 +88,7 @@ function AlbumCoverPickerDialog({ isOpen, onClose, album, movies }: AlbumCoverPi
               selectable
               selected={!!movie.docId && pickedIds.includes(movie.docId)}
               onClick={() => movie.docId && togglePick(movie.docId)}
+              sizes={POSTER_SIZES_FIVE_COL}
               ariaLabel={`Chọn “${getMainTitle(movie)}” làm ảnh bìa`}
             />
           ))}

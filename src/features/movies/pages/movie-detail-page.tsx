@@ -426,6 +426,7 @@ function MovieDetailPage() {
             alt={mainTitle}
             width={280}
             height={420}
+            fetchPriority="high"
             className="w-full rounded-poster border border-border"
           />
           {movie.status !== 'watchlist' && (

@@ -1,11 +1,16 @@
 import { PLACEHOLDER_IMAGE } from '@/constants';
 import React from 'react';
 import { Bookmark, CheckCircle, Clapperboard, CircleSlash, Eye, Star, Tv, X } from 'lucide-react';
-import { getTMDBImageUrl } from '@/shared/utils/tmdb';
+import { getTMDBImageUrl, getTMDBImageSrcSet } from '@/shared/utils/tmdb';
 import { Chip, ChipTone } from '@/shared/components/ui';
 import { classNames } from '@/shared/utils/class-names';
 import { MOVIE_STATUS_LABEL } from '@/constants/movie-status';
 import { MovieStatus } from '@/types';
+
+export const POSTER_SIZES_SIX_COL =
+  '(min-width: 1024px) 15vw, (min-width: 768px) 23vw, (min-width: 640px) 30vw, 45vw';
+export const POSTER_SIZES_FIVE_COL =
+  '(min-width: 1024px) 19vw, (min-width: 768px) 23vw, (min-width: 640px) 30vw, 45vw';
 
 const STATUS_CHIP_TONE: Record<MovieStatus, ChipTone> = {
   history: 'success',
@@ -33,6 +38,7 @@ interface PosterCardProps {
   selected?: boolean;
   onClick?: () => void;
   ariaLabel?: string;
+  sizes?: string;
   className?: string;
 }
 
@@ -55,10 +61,13 @@ function PosterCard({
   selected = false,
   onClick,
   ariaLabel,
+  sizes,
   className,
 }: PosterCardProps) {
   const imageUrl =
     posterPath && source === 'manual' ? posterPath : getTMDBImageUrl(posterPath, 'w500');
+  const imageSrcSet = source === 'tmdb' ? getTMDBImageSrcSet(posterPath) : undefined;
+  const sizesAttr = sizes ?? POSTER_SIZES_SIX_COL;
   const progressPercent =
     progress && progress.total > 0
       ? Math.min(100, Math.round((progress.current / progress.total) * 100))
@@ -108,9 +117,12 @@ function PosterCard({
             aria-hidden="true"
             width={500}
             height={750}
+            srcSet={imageSrcSet}
+            sizes={imageSrcSet ? sizesAttr : undefined}
             loading="lazy"
             onError={(event) => {
               const image = event.currentTarget;
+              image.removeAttribute('srcset');
               if (image.getAttribute('src') !== PLACEHOLDER_IMAGE) image.src = PLACEHOLDER_IMAGE;
             }}
             draggable={false}
@@ -123,9 +135,12 @@ function PosterCard({
           alt={title}
           width={500}
           height={750}
+          srcSet={imageSrcSet}
+          sizes={imageSrcSet ? sizesAttr : undefined}
           loading="lazy"
           onError={(event) => {
             const image = event.currentTarget;
+            image.removeAttribute('srcset');
             if (image.getAttribute('src') !== PLACEHOLDER_IMAGE) image.src = PLACEHOLDER_IMAGE;
           }}
           draggable={false}

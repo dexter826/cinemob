@@ -20,7 +20,7 @@ import EmptyState from '@/shared/components/ui/empty-state';
 import ErrorState from '@/shared/components/ui/error-state';
 import LoadingStatus from '@/shared/components/ui/loading-status';
 import Skeleton from '@/shared/components/ui/skeleton';
-import PosterCard from './poster-card';
+import PosterCard, { POSTER_SIZES_FIVE_COL } from './poster-card';
 import { PLACEHOLDER_IMAGE } from '@/constants';
 import { useGoBackOrHome } from '@/shared/hooks/use-go-back';
 
@@ -200,6 +200,7 @@ function SeriesHub({ seriesId }: { seriesId: string }) {
                       onClick={() =>
                         doc ? navigate(buildMoviePath(seriesId, 'tv', n)) : addSeason(n)
                       }
+                      sizes={POSTER_SIZES_FIVE_COL}
                       ariaLabel={doc ? undefined : `Thêm Mùa ${n} của “${title}” vào Thư viện`}
                     />
                   );

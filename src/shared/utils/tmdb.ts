@@ -26,3 +26,12 @@ export const getTMDBImageUrl = (path: string | null, size: string = 'w500'): str
   if (path.startsWith('http') || path.startsWith('data:')) return path;
   return `${TMDB_IMAGE_BASE_URL.replace('w500', size)}${path}`;
 };
+
+const TMDB_POSTER_SIZES = ['w185', 'w342', 'w500', 'w780'] as const;
+
+export const getTMDBImageSrcSet = (path: string | null): string | undefined => {
+  if (!path || path.startsWith('http') || path.startsWith('data:')) return undefined;
+  return TMDB_POSTER_SIZES.map((size) => `${getTMDBImageUrl(path, size)} ${size.slice(1)}w`).join(
+    ', ',
+  );
+};
