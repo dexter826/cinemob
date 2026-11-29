@@ -1,5 +1,7 @@
 <div align="center">
-  <img src="docs/images/cinemob-logo.png" alt="CineMOB Logo" width="320" />
+  <a href="https://youtu.be/g2Tk6gWyGsk">
+    <img src="docs/images/cinemob-banner.png" alt="CineMOB — Người bạn đồng hành điện ảnh. Bấm để xem video giới thiệu." />
+  </a>
 
 # CineMOB
 
@@ -38,8 +40,6 @@
 ## Giới thiệu
 
 **CineMOB** là ứng dụng web quản lý danh mục và theo dõi tiến độ xem phim cá nhân, xây dựng trên React 19, TypeScript và Tailwind CSS v4. Ứng dụng hỗ trợ ghi nhận tiến độ theo từng mùa và tập, tra cứu lịch phát sóng, thống kê thói quen xem và cài đặt sử dụng ngoại tuyến dưới dạng PWA.
-
-https://github.com/user-attachments/assets/c82bf4c3-54d7-40d8-836a-e4044bb3b9f0
 
 ### Tính năng chính
 
