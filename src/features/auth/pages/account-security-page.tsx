@@ -29,7 +29,7 @@ export default function AccountSecurityPage() {
     });
   };
   return (
-    <div className="max-w-3xl mx-auto px-4 py-6 md:px-6 md:py-8">
+    <div className="max-w-6xl mx-auto px-4 md:px-6 py-4 md:py-6">
       <PageHeader
         title="Tài khoản & bảo mật"
         description="Quản lý phương thức đăng nhập của bạn."
@@ -121,7 +121,7 @@ export default function AccountSecurityPage() {
         </div>
         {!canUnlink && (
           <p className="text-body-sm text-text-secondary">
-            Không thể gỡ phương thức đăng nhập cuối cùng. Thêm phương thức khác để có thể gỡ.
+            Bạn cần giữ ít nhất một phương thức đăng nhập. Thêm phương thức khác trước khi gỡ.
           </p>
         )}
         {security.error && !security.needsReauth && (
