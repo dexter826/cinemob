@@ -87,7 +87,7 @@ function SearchFilters({
           }}
           onChange={(next) => updateFilter('query', next)}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') handleSearch();
+            if (e.key === 'Enter' && !e.nativeEvent.isComposing) handleSearch();
           }}
           inputClassName="pr-24 sm:pr-28"
           endSlot={

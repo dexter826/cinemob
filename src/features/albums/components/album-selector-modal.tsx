@@ -162,7 +162,7 @@ function AlbumSelectorModal({ isOpen, onClose, movie }: AlbumSelectorModalProps)
                 value={newAlbumName}
                 onChange={(e) => setNewAlbumName(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === 'Enter' && !creatingAlbum) {
+                  if (e.key === 'Enter' && !e.nativeEvent.isComposing && !creatingAlbum) {
                     e.preventDefault();
                     handleCreateAlbum();
                   }
