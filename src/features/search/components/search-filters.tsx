@@ -47,6 +47,7 @@ function SearchFilters({
   const reducedMotion = useReducedMotion() ?? false;
   const panelMotion = getPanelMotion(reducedMotion);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const clampedActiveIndex = activeIndex < suggestions.length ? activeIndex : -1;
 
   useEffect(() => {
     setActiveIndex(-1);
@@ -84,7 +85,9 @@ function SearchFilters({
           aria-controls="search-suggestions"
           aria-autocomplete="list"
           aria-activedescendant={
-            showSuggestions && activeIndex >= 0 ? `search-suggestion-${activeIndex}` : undefined
+            showSuggestions && clampedActiveIndex >= 0
+              ? `search-suggestion-${clampedActiveIndex}`
+              : undefined
           }
           placeholder="Tìm kiếm phim hoặc series…"
           label="Tìm kiếm phim hoặc series"
@@ -99,14 +102,14 @@ function SearchFilters({
             const listOpen = showSuggestions && suggestions.length > 0;
             if (e.key === 'ArrowDown' && listOpen) {
               e.preventDefault();
-              const next = Math.min(activeIndex + 1, suggestions.length - 1);
+              const next = Math.min(clampedActiveIndex + 1, suggestions.length - 1);
               setActiveIndex(next);
               document
                 .getElementById(`search-suggestion-${next}`)
                 ?.scrollIntoView({ block: 'nearest' });
             } else if (e.key === 'ArrowUp' && listOpen) {
               e.preventDefault();
-              const prev = activeIndex - 1;
+              const prev = clampedActiveIndex - 1;
               if (prev >= 0) {
                 setActiveIndex(prev);
                 document
@@ -120,7 +123,8 @@ function SearchFilters({
               setShowSuggestions(false);
               setActiveIndex(-1);
             } else if (e.key === 'Enter') {
-              const active = listOpen && activeIndex >= 0 ? suggestions[activeIndex] : null;
+              const active =
+                listOpen && clampedActiveIndex >= 0 ? suggestions[clampedActiveIndex] : null;
               if (active) handleSelectMovie(active);
               else handleSearch();
             }
@@ -157,11 +161,11 @@ function SearchFilters({
                       key={movie.id}
                       id={`search-suggestion-${index}`}
                       role="option"
-                      aria-selected={activeIndex === index}
+                      aria-selected={clampedActiveIndex === index}
                       onClick={() => handleSelectMovie(movie)}
                       aria-label={`Chọn phim “${title}”`}
                       className={`w-full flex items-center gap-3 px-4 py-2.5 hover:bg-black/5 dark:hover:bg-white/5 transition-colors text-left group/item cursor-pointer ${
-                        activeIndex === index ? 'bg-black/5 dark:bg-white/5' : ''
+                        clampedActiveIndex === index ? 'bg-black/5 dark:bg-white/5' : ''
                       }`}
                     >
                       <div className="w-10 h-14 rounded-poster overflow-hidden bg-black/5 shrink-0 border border-border-default dark:border-white/5">
