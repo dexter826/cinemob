@@ -71,7 +71,7 @@ function SearchFilters({
   }, [setShowSuggestions]);
 
   return (
-    <div className="flex flex-col gap-3 sm:gap-4">
+    <search className="flex flex-col gap-3 sm:gap-4">
       <LoadingStatus>
         {isSuggesting ? 'Đang tìm gợi ý…' : showSuggestions ? `${suggestions.length} gợi ý.` : ''}
       </LoadingStatus>
@@ -304,7 +304,7 @@ function SearchFilters({
           </Button>
         </div>
       )}
-    </div>
+    </search>
   );
 }
 
