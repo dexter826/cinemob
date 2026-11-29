@@ -7,6 +7,7 @@ import useAlbumStore from '@/features/albums/stores/album-store';
 import useReleaseCalendarStore from '@/features/calendar/stores/release-calendar-store';
 import {
   clearMemberProfileCache,
+  ensureProfileSchemaVersion,
   syncMemberProfile,
 } from '@/features/profile/services/member-profile-service';
 import { FALLBACK_DISPLAY_NAME } from '@/features/profile/services/profile-service';
@@ -39,6 +40,13 @@ export const useAppInit = () => {
       cleanupMovies();
     }
   }, [userId, initMovies, cleanupMovies]);
+
+  useEffect(() => {
+    if (!userId) return;
+    ensureProfileSchemaVersion(userId).catch((error) => {
+      console.error('Profile schema version stamp error:', error);
+    });
+  }, [userId]);
 
   useEffect(() => {
     if (userId) initAlbums(userId);

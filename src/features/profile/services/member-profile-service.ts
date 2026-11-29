@@ -1,5 +1,6 @@
 import { deleteField, doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore';
 import { db } from '@/shared/lib/firebase';
+import { APP_SCHEMA_VERSION } from '@/constants/config';
 import { normalizeDate } from '@/shared/utils/date-format';
 import type { MemberGender, MemberProfile, Movie, ProfileMovie } from '@/types';
 import { getSeasonParam } from '@/features/movies/utils/movie-utils';
@@ -146,6 +147,7 @@ export const syncMemberProfile = async (
     email: deleteField(),
     isMovieListHidden: current?.isMovieListHidden ?? false,
     totalCount: profileMovies.length,
+    schemaVersion: APP_SCHEMA_VERSION,
     updatedAt: serverTimestamp(),
   };
   if (current?.bio) payload.bio = current.bio;
@@ -157,6 +159,21 @@ export const syncMemberProfile = async (
   await setDoc(doc(db, MEMBER_PROFILE_COLLECTION, uid), payload, { merge: true });
   clearMemberProfileCache(uid);
   return true;
+};
+
+// Gắn schemaVersion cho doc cũ. Doc chưa tồn tại được bỏ qua vì syncMemberProfile sẽ tạo kèm version.
+export const ensureProfileSchemaVersion = async (uid: string): Promise<void> => {
+  const ref = doc(db, MEMBER_PROFILE_COLLECTION, uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return;
+  const data = snap.data() as { schemaVersion?: unknown };
+  if (data.schemaVersion === APP_SCHEMA_VERSION) return;
+  await setDoc(
+    ref,
+    { schemaVersion: APP_SCHEMA_VERSION, updatedAt: serverTimestamp() },
+    { merge: true },
+  );
+  clearMemberProfileCache(uid);
 };
 
 export const setMovieListHidden = async (
