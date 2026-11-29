@@ -1,6 +1,6 @@
 import { Bookmark, Check, Plus } from 'lucide-react';
 import { TMDBMovieResult } from '@/types';
-import PosterCard from '@/features/movies/components/poster-card';
+import PosterCard, { POSTER_SIZES_FIVE_COL } from '@/features/movies/components/poster-card';
 import useMarkWatchedStore from '@/features/movies/stores/mark-watched-store';
 import useMovieStore from '@/features/movies/stores/movie-store';
 import useAddMovieStore from '@/features/movies/stores/add-movie-store';
@@ -50,6 +50,7 @@ function MoviePosterGrid({ movies, onSelect }: MoviePosterGridProps) {
             badge={seriesInfo?.badge ?? null}
             meta={getCardMeta(movie)}
             onClick={() => onSelect(movie)}
+            sizes={POSTER_SIZES_FIVE_COL}
             actions={
               !inLibrary && !seriesInfo ? (
                 <>
