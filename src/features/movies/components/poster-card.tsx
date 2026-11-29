@@ -1,7 +1,7 @@
 import { PLACEHOLDER_IMAGE } from '@/constants';
 import React from 'react';
 import { Bookmark, CheckCircle, Clapperboard, CircleSlash, Eye, Star, Tv, X } from 'lucide-react';
-import { getTMDBImageUrl } from '@/shared/utils/tmdb';
+import { getTMDBImageUrl, getTMDBImageSrcSet } from '@/shared/utils/tmdb';
 import { Chip, ChipTone } from '@/shared/components/ui';
 import { classNames } from '@/shared/utils/class-names';
 import { MOVIE_STATUS_LABEL } from '@/constants/movie-status';
@@ -59,6 +59,11 @@ function PosterCard({
 }: PosterCardProps) {
   const imageUrl =
     posterPath && source === 'manual' ? posterPath : getTMDBImageUrl(posterPath, 'w500');
+  // Ảnh ngoài (manual) không có cỡ chuẩn TMDb nên bỏ qua srcset.
+  const imageSrcSet = source === 'tmdb' ? getTMDBImageSrcSet(posterPath) : undefined;
+  // Grid poster: 2 cột mobile → 6 cột desktop (search grid 5 cột, lấy 15vw bảo thủ hơn chút).
+  const sizesAttr =
+    '(min-width: 1024px) 15vw, (min-width: 768px) 23vw, (min-width: 640px) 30vw, 45vw';
   const progressPercent =
     progress && progress.total > 0
       ? Math.min(100, Math.round((progress.current / progress.total) * 100))
@@ -108,6 +113,8 @@ function PosterCard({
             aria-hidden="true"
             width={500}
             height={750}
+            srcSet={imageSrcSet}
+            sizes={imageSrcSet ? sizesAttr : undefined}
             loading="lazy"
             onError={(event) => {
               const image = event.currentTarget;
@@ -123,6 +130,8 @@ function PosterCard({
           alt={title}
           width={500}
           height={750}
+          srcSet={imageSrcSet}
+          sizes={imageSrcSet ? sizesAttr : undefined}
           loading="lazy"
           onError={(event) => {
             const image = event.currentTarget;
