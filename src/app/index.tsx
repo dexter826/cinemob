@@ -36,7 +36,6 @@ import LazyDialog from '@/shared/components/ui/lazy-dialog';
 import ErrorState from '@/shared/components/ui/error-state';
 import useMovieStore from '@/features/movies/stores/movie-store';
 
-// Tiêu đề tab theo route (WCAG 2.4.2); nhãn khớp với nav trong shared/config/navigation.ts.
 function getRouteTitle(pathname: string): string {
   if (pathname.startsWith('/movie/')) return 'Chi tiết phim';
   if (pathname.startsWith('/person/')) return 'Chi tiết nghệ sĩ';

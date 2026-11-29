@@ -59,9 +59,7 @@ function PosterCard({
 }: PosterCardProps) {
   const imageUrl =
     posterPath && source === 'manual' ? posterPath : getTMDBImageUrl(posterPath, 'w500');
-  // Ảnh ngoài (manual) không có cỡ chuẩn TMDb nên bỏ qua srcset.
   const imageSrcSet = source === 'tmdb' ? getTMDBImageSrcSet(posterPath) : undefined;
-  // Grid poster: 2 cột mobile → 6 cột desktop (search grid 5 cột, lấy 15vw bảo thủ hơn chút).
   const sizesAttr =
     '(min-width: 1024px) 15vw, (min-width: 768px) 23vw, (min-width: 640px) 30vw, 45vw';
   const progressPercent =

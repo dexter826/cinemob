@@ -46,7 +46,6 @@ function SearchFilters({
   const searchInputRef = useRef<HTMLInputElement>(null);
   const reducedMotion = useReducedMotion() ?? false;
   const panelMotion = getPanelMotion(reducedMotion);
-  // Vị trí option đang active trong listbox gợi ý (-1 = chưa chọn, focus vẫn ở input).
   const [activeIndex, setActiveIndex] = useState(-1);
 
   useEffect(() => {
@@ -95,7 +94,6 @@ function SearchFilters({
             if (suggestions.length > 0) setShowSuggestions(true);
           }}
           onChange={(next) => updateFilter('query', next)}
-          // Pattern combobox WAI-ARIA: mũi tên đổi active option, Enter chọn, Escape đóng.
           onKeyDown={(e) => {
             if (e.nativeEvent.isComposing) return;
             const listOpen = showSuggestions && suggestions.length > 0;

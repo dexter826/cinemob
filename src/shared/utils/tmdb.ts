@@ -27,10 +27,8 @@ export const getTMDBImageUrl = (path: string | null, size: string = 'w500'): str
   return `${TMDB_IMAGE_BASE_URL.replace('w500', size)}${path}`;
 };
 
-// Cỡ poster TMDb phục vụ srcset — nhỏ nhất cho card thu nhỏ, lớn nhất cho card 2x DPR.
 const TMDB_POSTER_SIZES = ['w185', 'w342', 'w500', 'w780'] as const;
 
-/** Chuỗi srcset cho ảnh poster TMDb; undefined nếu ảnh không phải đường dẫn TMDb (URL ngoài/data:). */
 export const getTMDBImageSrcSet = (path: string | null): string | undefined => {
   if (!path || path.startsWith('http') || path.startsWith('data:')) return undefined;
   return TMDB_POSTER_SIZES.map((size) => `${getTMDBImageUrl(path, size)} ${size.slice(1)}w`).join(
