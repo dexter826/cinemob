@@ -1,14 +1,17 @@
 <div align="center">
   <img src="docs/images/cinemob-logo.png" alt="CineMOB Logo" width="320" />
+
+# CineMOB
+
   <p>Ứng dụng web quản lý danh mục và theo dõi tiến độ xem phim cá nhân.</p>
 
   <p>
-    <img src="https://img.shields.io/badge/React-19-blue?logo=react" alt="React 19" />
-    <img src="https://img.shields.io/badge/TypeScript-5.8-blue?logo=typescript" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite" alt="Vite 6" />
-    <img src="https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?logo=tailwind-css" alt="Tailwind CSS v4" />
-    <img src="https://img.shields.io/badge/Firebase-v12-FFCA28?logo=firebase" alt="Firebase" />
-    <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License" />
+    <img src="https://img.shields.io/badge/React-19-blue?logo=react&style=flat-square" alt="React 19" />
+    <img src="https://img.shields.io/badge/TypeScript-5.8-blue?logo=typescript&style=flat-square" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/Vite-6-646CFF?logo=vite&style=flat-square" alt="Vite 6" />
+    <img src="https://img.shields.io/badge/Tailwind_CSS-v4-38B2AC?logo=tailwind-css&style=flat-square" alt="Tailwind CSS v4" />
+    <img src="https://img.shields.io/badge/Firebase-v12-FFCA28?logo=firebase&style=flat-square" alt="Firebase" />
+    <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License" />
   </p>
 </div>
 
@@ -62,7 +65,7 @@ https://github.com/user-attachments/assets/c82bf4c3-54d7-40d8-836a-e4044bb3b9f0
 
 ### Yêu cầu hệ thống
 
-- **Node.js**: Phiên bản `20.x` trở lên.
+- **Node.js**: Phiên bản `24.x` trở lên.
 - **Trình quản lý gói**: `npm` (dự án dùng sẵn `package-lock.json`).
 
 ### Các bước thiết lập
