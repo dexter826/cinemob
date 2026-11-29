@@ -36,10 +36,28 @@ import LazyDialog from '@/shared/components/ui/lazy-dialog';
 import ErrorState from '@/shared/components/ui/error-state';
 import useMovieStore from '@/features/movies/stores/movie-store';
 
+// Tiêu đề tab theo route (WCAG 2.4.2); nhãn khớp với nav trong shared/config/navigation.ts.
+function getRouteTitle(pathname: string): string {
+  if (pathname.startsWith('/movie/')) return 'Chi tiết phim';
+  if (pathname.startsWith('/person/')) return 'Chi tiết nghệ sĩ';
+  if (pathname.startsWith('/albums/')) return 'Chi tiết album';
+  if (pathname.startsWith('/albums')) return 'Album';
+  if (pathname.startsWith('/search')) return 'Tìm phim';
+  if (pathname.startsWith('/stats')) return 'Thống kê';
+  if (pathname.startsWith('/calendar')) return 'Lịch';
+  if (pathname.startsWith('/profile/')) return 'Hồ sơ thành viên';
+  if (pathname.startsWith('/settings/account')) return 'Tài khoản';
+  return 'Thư viện';
+}
+
 // Fade mount 200ms mỗi điều hướng (fallback cho hero transition).
 function AnimatedRoutes() {
   const location = useLocation();
   const navigationType = useNavigationType();
+
+  useEffect(() => {
+    document.title = `${getRouteTitle(location.pathname)} | CineMOB`;
+  }, [location.pathname]);
 
   // PUSH/REPLACE luôn mở từ đỉnh trang; POP để browser + use-scroll-restore xử lý.
   useEffect(() => {
