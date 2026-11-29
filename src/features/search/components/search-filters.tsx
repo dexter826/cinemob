@@ -8,6 +8,7 @@ import Dropdown from '@/shared/components/ui/dropdown';
 import { TMDB_COUNTRY_OPTIONS } from '@/constants';
 import { TMDBMovieResult } from '@/types';
 import { getTMDBImageUrl, getMainTitleForTMDB } from '@/shared/utils/tmdb';
+import { isImeComposing } from '@/shared/utils/ime';
 import type { SearchSortBy, SearchFormFilters } from '../hooks/use-search';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { getPanelMotion } from '@/constants/animations';
@@ -107,7 +108,7 @@ function SearchFilters({
           }}
           onChange={(next) => updateFilter('query', next)}
           onKeyDown={(e) => {
-            if (e.nativeEvent.isComposing) return;
+            if (isImeComposing(e)) return;
             const listOpen = showSuggestions && suggestions.length > 0;
             if (e.key === 'ArrowDown' && listOpen) {
               e.preventDefault();

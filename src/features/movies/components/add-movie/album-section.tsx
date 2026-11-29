@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react';
 import { FolderPlus, Plus, X } from 'lucide-react';
 import MultiSelectDropdown from '@/shared/components/ui/multi-select-dropdown';
 import { Album } from '@/types';
+import { isImeComposing } from '@/shared/utils/ime';
 
 interface AlbumSectionProps {
   loading: boolean;
@@ -104,7 +105,7 @@ function AlbumSection({
             value={newAlbumName}
             onChange={(e) => setNewAlbumName(e.target.value)}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
+              if (e.key === 'Enter' && !isImeComposing(e)) {
                 e.preventDefault();
                 handleCreateAlbum();
               }
