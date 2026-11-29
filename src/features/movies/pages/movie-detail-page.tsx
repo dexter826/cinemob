@@ -122,6 +122,7 @@ function TmdbNotInLibraryPreview({
           alt={title}
           width={280}
           height={420}
+          fetchPriority="high"
           className="w-full rounded-poster border border-border"
         />
       </div>
