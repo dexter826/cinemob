@@ -44,3 +44,12 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Verify build identity in bundle
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          COMMIT=$(git rev-parse --short HEAD)
+          if ! grep -rqF "CineMOB $VERSION ($COMMIT" dist/assets; then
+            echo "Bundle thiếu nhận diện build: CineMOB $VERSION ($COMMIT)"
+            exit 1
+          fi
