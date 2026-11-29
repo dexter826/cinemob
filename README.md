@@ -1,7 +1,5 @@
 <div align="center">
-  <a href="https://youtu.be/g2Tk6gWyGsk">
-    <img src="docs/images/cinemob-banner.png" alt="CineMOB — Người bạn đồng hành điện ảnh. Bấm để xem video giới thiệu." />
-  </a>
+  <img src="docs/logo/cinemob-symbol.svg" alt="Biểu tượng CineMOB" width="88" />
 
 # CineMOB
 
@@ -15,25 +13,17 @@
     <img src="https://img.shields.io/badge/Firebase-v12-FFCA28?logo=firebase&style=flat-square" alt="Firebase" />
     <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License" />
   </p>
+
+  <a href="https://youtu.be/g2Tk6gWyGsk" target="_blank" rel="noopener noreferrer">
+    <img src="docs/images/cinemob-banner.png" alt="CineMOB — Người bạn đồng hành điện ảnh. Bấm để xem video giới thiệu." />
+  </a>
 </div>
 
 ---
 
 ## Mục lục
 
-- [Giới thiệu](#giới-thiệu)
-  - [Tính năng chính](#tính-năng-chính)
-  - [Công nghệ sử dụng](#công-nghệ-sử-dụng)
-- [Cài đặt](#cài-đặt)
-  - [Yêu cầu hệ thống](#yêu-cầu-hệ-thống)
-  - [Các bước thiết lập](#các-bước-thiết-lập)
-  - [Biến môi trường](#biến-môi-trường)
-- [Sử dụng](#sử-dụng)
-  - [Khởi chạy phát triển](#khởi-chạy-phát-triển)
-  - [Danh sách lệnh](#danh-sách-lệnh)
-  - [Quy trình kiểm tra chất lượng](#quy-trình-kiểm-tra-chất-lượng)
-- [Cấu trúc dự án](#cấu-trúc-dự-án)
-- [Nguồn dữ liệu & Giấy phép](#nguồn-dữ-liệu--giấy-phép)
+[Giới thiệu](#giới-thiệu) · [Cài đặt](#cài-đặt) · [Sử dụng](#sử-dụng) · [Cấu trúc dự án](#cấu-trúc-dự-án) · [Nguồn dữ liệu & Giấy phép](#nguồn-dữ-liệu--giấy-phép)
 
 ---
 
