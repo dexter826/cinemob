@@ -21,6 +21,9 @@ if (FIREBASE_CONFIG.apiKey === 'mock_key' || FIREBASE_CONFIG.projectId === 'mock
 
 export const PLACEHOLDER_IMAGE = 'https://picsum.photos/300/450?grayscale&blur=2';
 
+// Phiên bản schema dữ liệu Firestore. Document thiếu schemaVersion được coi là version 1.
+export const APP_SCHEMA_VERSION = 1;
+
 export const CLOUDINARY_CONFIG = {
   cloudName: import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || '',
   uploadPreset: import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || '',

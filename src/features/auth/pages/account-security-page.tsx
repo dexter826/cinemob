@@ -130,6 +130,9 @@ export default function AccountSecurityPage() {
           </p>
         )}
       </section>
+      <p className="mt-8 pt-4 border-t border-border-default text-body-sm text-text-secondary">
+        Phiên bản {__APP_VERSION__}
+      </p>
       <ReauthDialog
         open={security.needsReauth}
         busy={security.busy}
