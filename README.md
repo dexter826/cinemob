@@ -14,8 +14,7 @@
     <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="MIT License" />
   </p>
 
-  [Giới thiệu](#giới-thiệu) · [Cài đặt](#cài-đặt) · [Sử dụng](#sử-dụng) · [Cấu trúc dự án](#cấu-trúc-dự-án) · [Nguồn dữ liệu & Giấy phép](#nguồn-dữ-liệu--giấy-phép)
-
+[Giới thiệu](#giới-thiệu) · [Cài đặt](#cài-đặt) · [Sử dụng](#sử-dụng) · [Cấu trúc dự án](#cấu-trúc-dự-án) · [Nguồn dữ liệu & Giấy phép](#nguồn-dữ-liệu--giấy-phép)
 
   <a href="https://youtu.be/g2Tk6gWyGsk" target="_blank" rel="noopener noreferrer">
     <img src="docs/images/cinemob-banner.png" alt="CineMOB — Người bạn đồng hành điện ảnh. Bấm để xem video giới thiệu." />
