@@ -80,4 +80,8 @@ export const MESSAGES = {
     AVATAR_UNDO_SUCCESS: 'Đã hoàn tác ảnh đại diện',
     AVATAR_UNDO_ERROR: 'Không thể hoàn tác ảnh đại diện. Vui lòng thử lại sau.',
   },
+  APP: {
+    UPDATE_READY: 'Có phiên bản mới của CineMOB. Tải lại để dùng bản mới.',
+    UPDATE_ACTION: 'Tải lại',
+  },
 } as const;
