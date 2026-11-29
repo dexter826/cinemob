@@ -45,8 +45,8 @@ function getRouteTitle(pathname: string): string {
   if (pathname.startsWith('/stats')) return 'Thống kê';
   if (pathname.startsWith('/calendar')) return 'Lịch';
   if (pathname.startsWith('/profile/')) return 'Hồ sơ thành viên';
-  if (pathname.startsWith('/settings/account')) return 'Tài khoản';
-  return 'Thư viện';
+  if (pathname.startsWith('/settings/account')) return 'Tài khoản & bảo mật';
+  return 'Không tìm thấy trang yêu cầu';
 }
 
 // Fade mount 200ms mỗi điều hướng (fallback cho hero transition).
