@@ -6,6 +6,8 @@ import { ThemeProvider } from '@/app/providers/theme-provider';
 import { ErrorBoundary } from '@/shared/components/feedback/error-boundary';
 import { registerSW } from 'virtual:pwa-register';
 
+console.log(`CineMOB ${__APP_VERSION__} (${__BUILD_COMMIT__}, ${__BUILD_TIME__})`);
+
 if ('serviceWorker' in navigator) {
   registerSW({
     immediate: true,

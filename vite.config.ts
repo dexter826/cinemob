@@ -1,4 +1,5 @@
 import path from 'path';
+import { execSync } from 'node:child_process';
 import { fileURLToPath } from 'url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -8,6 +9,16 @@ import tailwindcss from '@tailwindcss/vite';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
+const appVersion = process.env.npm_package_version ?? '';
+const buildCommit = (() => {
+  try {
+    return execSync('git rev-parse --short HEAD').toString().trim();
+  } catch {
+    return '';
+  }
+})();
+const buildTime = new Date().toISOString();
+
 export default defineConfig(() => {
   return {
     server: {
@@ -15,6 +26,11 @@ export default defineConfig(() => {
       host: '0.0.0.0',
     },
     envPrefix: ['VITE_', 'REACT_APP_'],
+    define: {
+      __APP_VERSION__: JSON.stringify(appVersion),
+      __BUILD_COMMIT__: JSON.stringify(buildCommit),
+      __BUILD_TIME__: JSON.stringify(buildTime),
+    },
     plugins: [
       tailwindcss(),
       react(),
