@@ -25,6 +25,8 @@ interface SearchFiltersProps {
   isSearchMode: boolean;
 }
 
+const suggestionId = (index: number) => `search-suggestion-${index}`;
+
 function SearchFilters({
   filters,
   updateFilter,
@@ -44,6 +46,7 @@ function SearchFilters({
     (!isSearchMode && (filters.country !== '' || filters.sortBy !== 'popularity.desc'));
   const containerRef = useRef<HTMLDivElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const optionRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const reducedMotion = useReducedMotion() ?? false;
   const panelMotion = getPanelMotion(reducedMotion);
   const [activeIndex, setActiveIndex] = useState(-1);
@@ -52,6 +55,12 @@ function SearchFilters({
   useEffect(() => {
     setActiveIndex(-1);
   }, [suggestions, showSuggestions]);
+
+  const moveActive = (target: number) => {
+    const next = target < 0 ? -1 : Math.min(target, suggestions.length - 1);
+    setActiveIndex(next);
+    if (next >= 0) optionRefs.current[next]?.scrollIntoView({ block: 'nearest' });
+  };
 
   // Chỉ focus sẵn ô tìm kiếm trên desktop; mobile tránh bật keyboard ngay khi mở trang.
   useEffect(() => {
@@ -86,7 +95,7 @@ function SearchFilters({
           aria-autocomplete="list"
           aria-activedescendant={
             showSuggestions && clampedActiveIndex >= 0
-              ? `search-suggestion-${clampedActiveIndex}`
+              ? suggestionId(clampedActiveIndex)
               : undefined
           }
           placeholder="Tìm kiếm phim hoặc series…"
@@ -102,22 +111,10 @@ function SearchFilters({
             const listOpen = showSuggestions && suggestions.length > 0;
             if (e.key === 'ArrowDown' && listOpen) {
               e.preventDefault();
-              const next = Math.min(clampedActiveIndex + 1, suggestions.length - 1);
-              setActiveIndex(next);
-              document
-                .getElementById(`search-suggestion-${next}`)
-                ?.scrollIntoView({ block: 'nearest' });
+              moveActive(clampedActiveIndex + 1);
             } else if (e.key === 'ArrowUp' && listOpen) {
               e.preventDefault();
-              const prev = clampedActiveIndex - 1;
-              if (prev >= 0) {
-                setActiveIndex(prev);
-                document
-                  .getElementById(`search-suggestion-${prev}`)
-                  ?.scrollIntoView({ block: 'nearest' });
-              } else {
-                setActiveIndex(-1);
-              }
+              moveActive(clampedActiveIndex - 1);
             } else if (e.key === 'Escape' && listOpen) {
               e.preventDefault();
               setShowSuggestions(false);
@@ -159,7 +156,10 @@ function SearchFilters({
                   return (
                     <button
                       key={movie.id}
-                      id={`search-suggestion-${index}`}
+                      id={suggestionId(index)}
+                      ref={(el) => {
+                        optionRefs.current[index] = el;
+                      }}
                       role="option"
                       aria-selected={clampedActiveIndex === index}
                       onClick={() => handleSelectMovie(movie)}
