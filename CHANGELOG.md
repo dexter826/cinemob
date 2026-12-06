@@ -4,6 +4,18 @@ Tất cả thay đổi đáng chú ý của CineMOB được ghi nhận trong fi
 
 Format dựa trên [Keep a Changelog](https://keepachangelog.com/), version tuân theo [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- CI kiểm tra `package.json` và `package-lock.json` đồng bộ version.
+- Trang Tài khoản & bảo mật hiển thị thêm build SHA ngắn cạnh version.
+- Checklist release trong `docs/release.md`.
+
+### Changed
+
+- Feature/fix PR chỉ thêm mục vào `[Unreleased]`; release PR mới bump version, đổi `[Unreleased]` thành version + ngày rồi tag sau khi deploy.
+
 ## [1.0.2] - 2026-12-06
 
 ### Fixed
