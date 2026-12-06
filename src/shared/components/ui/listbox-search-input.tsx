@@ -20,8 +20,11 @@ function ListboxSearchInput({ value, onChange, onKeyDown, inputRef }: ListboxSea
         placeholder="Tìm kiếm…"
         aria-label="Tìm kiếm tùy chọn"
         autoComplete="off"
+        autoCapitalize="none"
+        autoCorrect="off"
+        enterKeyHint="search"
         spellCheck={false}
-        className="w-full bg-surface border border-border-default rounded-control px-3 py-2 text-body focus-ring text-text-primary placeholder:text-text-muted"
+        className="w-full bg-surface border border-border-default rounded-control px-3 py-2 text-control focus-ring text-text-primary placeholder:text-text-muted"
       />
     </div>
   );

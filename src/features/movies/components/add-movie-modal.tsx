@@ -198,6 +198,9 @@ function AddMovieModal({ onExited }: { onExited?: () => void }) {
           inputMode="url"
           variant="boxed"
           autoComplete="off"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
           value={formData.poster}
           onChange={(e) => setFormData({ ...formData, poster: e.target.value })}
           placeholder="https://…"
