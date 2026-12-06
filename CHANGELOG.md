@@ -4,6 +4,15 @@ Tất cả thay đổi đáng chú ý của CineMOB được ghi nhận trong fi
 
 Format dựa trên [Keep a Changelog](https://keepachangelog.com/), version tuân theo [Semantic Versioning](https://semver.org/).
 
+## [1.0.2] - 2026-12-06
+
+### Fixed
+
+- iOS Safari không còn tự zoom khi focus ô nhập liệu: chữ trong form control dùng token `text-control` tối thiểu `max(1rem, 1em)`, bỏ override `@media (pointer: coarse)` toàn cục.
+- Ô tìm kiếm, email và URL có keyboard hint phù hợp (`autoCapitalize`, `autoCorrect`, `spellCheck`, `enterKeyHint`), giảm lỗi gõ trên mobile.
+- Dialog tạo album không tự mở keyboard trên thiết bị cảm ứng; desktop vẫn focus sẵn ô tên album.
+- Nội dung không còn bị navbar sticky hoặc bottom nav che khi focus/anchor nhờ `scroll-padding`; app shell dùng `min-h-dvh` thay cho `100vh`.
+
 ## [1.0.1] - 2026-11-29
 
 ### Security
