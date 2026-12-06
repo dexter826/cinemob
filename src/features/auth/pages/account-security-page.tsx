@@ -131,7 +131,7 @@ export default function AccountSecurityPage() {
         )}
       </section>
       <p className="mt-8 pt-4 border-t border-border-default text-body-sm text-text-secondary">
-        Phiên bản {__APP_VERSION__}
+        Phiên bản {__APP_VERSION__} · build {__BUILD_COMMIT__}
       </p>
       <ReauthDialog
         open={security.needsReauth}

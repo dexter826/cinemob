@@ -128,6 +128,8 @@ npm run format:check
 npm run build
 ```
 
+Quy trình release đầy đủ (bump version, changelog, tag) nằm trong [docs/release.md](docs/release.md).
+
 ---
 
 ## Cấu trúc dự án
