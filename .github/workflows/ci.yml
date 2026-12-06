@@ -33,6 +33,16 @@ jobs:
       - name: Install application dependencies
         run: npm ci
 
+      - name: Verify version sync
+        run: |
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          LOCK_VERSION=$(node -p "require('./package-lock.json').version")
+          LOCK_ROOT_VERSION=$(node -p "require('./package-lock.json').packages[''].version")
+          if [ "$PKG_VERSION" != "$LOCK_VERSION" ] || [ "$PKG_VERSION" != "$LOCK_ROOT_VERSION" ]; then
+            echo "Version lệch: package.json=$PKG_VERSION, package-lock.json=$LOCK_VERSION, root=$LOCK_ROOT_VERSION"
+            exit 1
+          fi
+
       - name: Typecheck
         run: npm run typecheck
 
