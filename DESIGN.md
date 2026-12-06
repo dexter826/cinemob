@@ -107,6 +107,13 @@ typography:
     fontWeight: 500
     lineHeight: 1.5
     letterSpacing: 0
+  control:
+    fontFamily: Be Vietnam Pro
+    fontSize: max(1rem, 1em)
+    fontWeight: 500
+    lineHeight: 1.5
+    letterSpacing: 0
+    note: Tối thiểu 1rem (16px mặc định) để iOS Safari không tự zoom khi focus; dùng cho mọi input, textarea, select.
   label-caps:
     fontFamily: Be Vietnam Pro
     fontSize: 11px
@@ -192,7 +199,7 @@ components:
     rounded: '{rounded.card}'
   text-field:
     height: 44px
-    typography: '{typography.body}'
+    typography: '{typography.control}'
     textColor: '{colors.text-primary}'
     placeholderColor: '{colors.text-secondary}'
     rounded: '{rounded.control}'
@@ -200,12 +207,12 @@ components:
   search-field-underline:
     height: 48px
     padding: 0 36px 0 32px
-    typography: '{typography.body}'
+    typography: '{typography.control}'
     borderBottom: '{colors.border}'
   search-field-boxed:
     height: 44px
     padding: 0 36px 0 40px
-    typography: '{typography.body}'
+    typography: '{typography.control}'
     rounded: '{rounded.control}'
     border: '{colors.border}'
   chip:
@@ -459,6 +466,7 @@ Mỗi thành phần là một hợp đồng giao diện chuẩn mực. Nội dun
   - `text-field`: Kiểu gạch chân (underline) trên nền trang thông thường; kiểu đóng khung (`boxed`) trong hộp thoại hoặc bề mặt nổi.
   - `search-field-underline` và `search-field-boxed`: Chiều cao tương ứng 48px và 44px.
 - **Tiếp cận và Báo lỗi:** Nhãn hiển thị sử dụng `label-caps`. Thông báo lỗi xuất hiện ngay dưới ô nhập liệu với màu `danger`, liên kết qua thuộc tính `aria-invalid` và `aria-describedby`.
+- **Typography control:** Mọi `input`, `textarea`, `select` dùng token `control` (tối thiểu `1rem`, tức 16px mặc định), không dùng `body`/`body-sm`, để tránh iOS Safari tự zoom khi focus. Ô tìm kiếm tắt `autoCapitalize`, `autoCorrect` và đặt `enterKeyHint="search"`.
 
 ### Chip
 

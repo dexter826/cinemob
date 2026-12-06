@@ -110,6 +110,15 @@
   html {
     scrollbar-gutter: stable;
     overflow-x: clip;
+    /* Chừa chỗ cho navbar sticky để phần tử được focus không nằm dưới nó. */
+    scroll-padding-top: 3.5rem;
+  }
+
+  @media (max-width: 47.999rem) {
+    html {
+      /* Chừa chỗ cho bottom nav cố định, gồm cả safe-area trên thiết bị có notch. */
+      scroll-padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px));
+    }
   }
 
   body {
@@ -347,6 +356,19 @@
 @utility text-body-sm {
   font-family: var(--font-sans);
   font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+/*
+ * Chữ trong form control: tối thiểu 1rem (16px mặc định) để iOS Safari
+ * không tự zoom khi focus. Dùng max() để vẫn lớn lên khi đặt trong
+ * ngữ cảnh chữ to hơn hoặc khi người dùng tăng cỡ chữ mặc định.
+ */
+@utility text-control {
+  font-family: var(--font-sans);
+  font-size: max(1rem, 1em);
   font-weight: 500;
   line-height: 1.5;
   letter-spacing: 0;

@@ -48,7 +48,7 @@ export function TextArea({
           aria-invalid={error ? 'true' : undefined}
           aria-describedby={error ? `${id}-error` : undefined}
           className={classNames(
-            'w-full px-3 py-2 text-body font-medium text-text-primary placeholder:text-text-secondary transition-colors resize-none',
+            'w-full px-3 py-2 text-control text-text-primary placeholder:text-text-secondary transition-colors resize-none',
             'focus-ring focus-visible:outline-none focus-visible:border-primary',
             variant === 'underline'
               ? 'rounded-none border-0 border-b border-border hover:border-b-primary/40 focus-visible:border-b-primary bg-transparent px-1'

@@ -124,7 +124,10 @@ export default function EmailAuthForm({
             type="email"
             label="Email"
             autoComplete="email"
+            autoCapitalize="none"
+            autoCorrect="off"
             inputMode="email"
+            spellCheck={false}
             placeholder="ban@example.com"
             value={email}
             onChange={(event) => setEmail(event.target.value)}

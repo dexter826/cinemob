@@ -58,9 +58,12 @@ function SearchField({
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         autoComplete="off"
+        autoCapitalize="none"
+        autoCorrect="off"
+        enterKeyHint="search"
         spellCheck={false}
         className={classNames(
-          'w-full bg-transparent text-body font-medium text-text-primary placeholder:text-text-secondary transition-colors',
+          'w-full bg-transparent text-control text-text-primary placeholder:text-text-secondary transition-colors',
           isUnderline
             ? 'h-12 rounded-none border-0 border-b border-border focus-visible:outline-none'
             : 'h-11 rounded-control border border-border focus-visible:border-primary focus-ring',

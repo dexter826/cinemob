@@ -125,7 +125,7 @@ function Pagination({ currentPage, totalPages, onPageChange }: PaginationProps) 
             onBlur={handleInputBlur}
             aria-label="Số trang muốn chuyển đến"
             autoComplete="off"
-            className="w-11 h-9 text-center border-none rounded-control text-body-sm font-bold text-text-primary focus-ring"
+            className="w-11 h-9 text-center border-none rounded-control text-control font-bold text-text-primary focus-ring"
           />
           <span className="text-body-sm font-bold text-text-secondary opacity-50 tabular-nums">
             / {totalPages}
