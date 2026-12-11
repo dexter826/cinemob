@@ -16,6 +16,10 @@ Format dựa trên [Keep a Changelog](https://keepachangelog.com/), version tuâ
 
 - Feature/fix PR chỉ thêm mục vào `[Unreleased]`; release PR mới bump version, đổi `[Unreleased]` thành version + ngày rồi tag sau khi deploy.
 
+### Removed
+
+- Modal thêm/sửa phim bỏ hộp xác nhận "Bỏ các thay đổi chưa lưu?" và bản nháp tự lưu: đóng modal là đóng ngay, nút "Lưu thay đổi" ở chế độ sửa luôn bấm được.
+
 ## [1.0.2] - 2026-12-06
 
 ### Fixed

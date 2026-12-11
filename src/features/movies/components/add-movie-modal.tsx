@@ -11,7 +11,6 @@ import { X, Save, Type, Image, MessageSquare, Calendar, Clock, Pencil, Eye } fro
 import { Dialog, DialogBody } from '@/shared/components/ui/dialog';
 import { Button } from '@/shared/components/ui/button';
 import { IconButton } from '@/shared/components/ui/icon-button';
-import useAlertStore from '@/shared/stores/alert-store';
 
 import StatusToggle from './add-movie/status-toggle';
 import RatingSection from './add-movie/rating-section';
@@ -40,7 +39,6 @@ function AddMovieModal({ onExited }: { onExited?: () => void }) {
     setStatus,
     manualMediaType,
     setManualMediaType,
-    isDirty,
     isSubmitting,
     isLoadingDetails,
     detailsError,
@@ -88,7 +86,6 @@ function AddMovieModal({ onExited }: { onExited?: () => void }) {
   // Cột trái mặc định là tóm tắt thông tin; nút swap sang form chỉnh sửa.
   const [isEditingInfo, setIsEditingInfo] = useState(false);
   const editInfoButtonRef = useRef<HTMLButtonElement>(null);
-  const { showAlert } = useAlertStore();
   const showSkeleton = useDelayedSkeleton(isLoadingDetails);
 
   // Đóng→mở nhanh trong window exit animation có thể không unmount kịp → luôn mở lại ở tóm tắt.
@@ -106,24 +103,7 @@ function AddMovieModal({ onExited }: { onExited?: () => void }) {
   }, [errors, isManualMode]);
 
   const isEditMode = !!initialData?.movieToEdit;
-  const submitDisabled =
-    !canSubmit || isSubmitting || (movieExists && !isEditMode) || (isEditMode && !isDirty);
-
-  // Chặn đóng modal khi form còn thay đổi chưa lưu.
-  const requestClose = () => {
-    if (isDirty && !isSubmitting) {
-      showAlert({
-        title: 'Bỏ các thay đổi chưa lưu?',
-        message: 'Những thông tin bạn vừa chỉnh sửa sẽ bị mất nếu đóng cửa sổ này.',
-        type: 'warning',
-        confirmText: 'Bỏ thay đổi',
-        cancelText: 'Tiếp tục chỉnh sửa',
-        onConfirm: closeAddModal,
-      });
-      return;
-    }
-    closeAddModal();
-  };
+  const submitDisabled = !canSubmit || isSubmitting || (movieExists && !isEditMode);
 
   // Swap panel và trả focus vào trong dialog (cả hai nút tự unmount nên activeElement rơi ra <body>).
   const swapToEditInfo = () => {
@@ -250,7 +230,7 @@ function AddMovieModal({ onExited }: { onExited?: () => void }) {
   return (
     <Dialog
       open={isOpen}
-      onClose={requestClose}
+      onClose={closeAddModal}
       titleId="add-movie-title"
       presentation="fullscreen-mobile"
       size="4xl"
@@ -267,7 +247,7 @@ function AddMovieModal({ onExited }: { onExited?: () => void }) {
         </div>
         <IconButton
           label={isEditMode ? 'Đóng hộp thoại chỉnh sửa phim' : 'Đóng hộp thoại thêm phim'}
-          onClick={requestClose}
+          onClick={closeAddModal}
           variant="ghost"
         >
           <X size={18} strokeWidth={1.5} aria-hidden="true" />
@@ -578,7 +558,7 @@ function AddMovieModal({ onExited }: { onExited?: () => void }) {
       </DialogBody>
 
       <div className="px-5 py-4 sm:px-6 border-t border-border flex flex-row items-center justify-end gap-2 shrink-0 pb-[calc(1rem+env(safe-area-inset-bottom))]">
-        <Button variant="ghost" onClick={requestClose}>
+        <Button variant="ghost" onClick={closeAddModal}>
           {movieExists && !isEditMode ? 'Đóng' : 'Hủy'}
         </Button>
         <Button
