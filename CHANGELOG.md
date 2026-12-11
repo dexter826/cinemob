@@ -16,6 +16,10 @@ Format dựa trên [Keep a Changelog](https://keepachangelog.com/), version tuâ
 
 - Feature/fix PR chỉ thêm mục vào `[Unreleased]`; release PR mới bump version, đổi `[Unreleased]` thành version + ngày rồi tag sau khi deploy.
 
+### Fixed
+
+- Tab trình duyệt của trang Thư viện hiện đúng `Thư viện | CineMOB`, trước đó bị gán nhãn `Không tìm thấy trang yêu cầu` vì `getRouteTitle` không có nhánh cho `/`.
+
 ### Removed
 
 - Modal thêm/sửa phim bỏ hộp xác nhận "Bỏ các thay đổi chưa lưu?" và bản nháp tự lưu: đóng modal là đóng ngay, nút "Lưu thay đổi" ở chế độ sửa luôn bấm được.
