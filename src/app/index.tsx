@@ -37,6 +37,7 @@ import ErrorState from '@/shared/components/ui/error-state';
 import useMovieStore from '@/features/movies/stores/movie-store';
 
 function getRouteTitle(pathname: string): string {
+  if (pathname === '/') return 'Thư viện';
   if (pathname.startsWith('/movie/')) return 'Chi tiết phim';
   if (pathname.startsWith('/person/')) return 'Chi tiết nghệ sĩ';
   if (pathname.startsWith('/albums/')) return 'Chi tiết album';
