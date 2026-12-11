@@ -61,8 +61,3 @@ export const buildMovieFormFrom = (movie: Movie, watchedAt: Date): MovieFormData
   content: movie.content || '',
   is_review: movie.is_review || false,
 });
-
-export const toDateTimeInput = (date: Date): { date: string; time: string } => ({
-  date: formatDateInput(date),
-  time: formatTimeInput(date),
-});

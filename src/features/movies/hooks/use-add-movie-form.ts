@@ -1,5 +1,5 @@
 import { auth } from '@/shared/lib/firebase';
-import { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useAuth } from '@/features/auth/components/auth-provider';
 import useAddMovieStore from '../stores/add-movie-store';
 import useToastStore from '@/shared/stores/toast-store';
@@ -11,17 +11,14 @@ import { normalizeDate } from '@/shared/utils/date-format';
 import {
   buildEmptyMovieForm,
   buildMovieFormFrom,
-  toDateTimeInput,
   type MovieFormData,
 } from '../utils/movie-form-utils';
 import { useTVProgress } from './use-tv-progress';
 import { useAlbumSync } from '@/features/albums/hooks/use-album-sync';
 import { GENRE_OPTIONS } from '@/constants/genres';
-import { getSeasonParam, resolveMovieStatus, resolveSeasonRuntime } from '../utils/movie-utils';
+import { resolveMovieStatus, resolveSeasonRuntime } from '../utils/movie-utils';
 import { useTMDBLookup } from '@/features/search/hooks/use-tmdb-lookup';
 import { useMovieValidation } from './use-movie-validation';
-
-const DRAFT_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 export const useAddMovieForm = () => {
   const { user } = useAuth();
@@ -40,7 +37,6 @@ export const useAddMovieForm = () => {
 
   const [status, setStatus] = useState<MovieStatus>('history');
   const [manualMediaType, setManualMediaType] = useState<'movie' | 'tv'>('movie');
-  const [isTouched, setIsTouched] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const submitLock = useRef(false);
   const [hoverRating, setHoverRating] = useState(0);
@@ -55,36 +51,6 @@ export const useAddMovieForm = () => {
   } = useTMDBLookup();
   const { ratingError, setRatingError, errors, isAnimating, refs, clearErrors, validate } =
     useMovieValidation();
-
-  const draftStorageKey =
-    initialData && !initialData.movieToEdit
-      ? `cinemob:draft:add-movie:${initialData.tmdbId || initialData.movie?.id || 'manual'}`
-      : null;
-
-  const draftAppliedRef = useRef(false);
-  const applySavedDraft = useCallback(() => {
-    if (draftAppliedRef.current || !draftStorageKey) return;
-    draftAppliedRef.current = true;
-    try {
-      const raw = sessionStorage.getItem(draftStorageKey);
-      if (!raw) return;
-      const draft = JSON.parse(raw) as {
-        formData: MovieFormData;
-        status: MovieStatus;
-        savedAt: number;
-      };
-      if (Date.now() - draft.savedAt > DRAFT_TTL_MS) {
-        sessionStorage.removeItem(draftStorageKey);
-        return;
-      }
-      setFormData((prev) => ({ ...prev, ...draft.formData }));
-      setStatus(draft.status);
-      setIsTouched(true);
-      showToast(MESSAGES.MOVIE.DRAFT_RESTORED, 'info');
-    } catch {
-      sessionStorage.removeItem(draftStorageKey);
-    }
-  }, [draftStorageKey, showToast]);
 
   const isManualMode =
     !initialData?.tmdbId &&
@@ -130,21 +96,10 @@ export const useAddMovieForm = () => {
     showToast,
   });
 
-  const initialAlbumIds = useMemo(() => {
-    const docId = initialData?.movieToEdit?.docId;
-    if (!docId) return [];
-    return albumSync.albums
-      .filter((album) => album.movieDocIds?.includes(docId))
-      .map((album) => album.docId)
-      .filter((id): id is string => Boolean(id));
-  }, [albumSync.albums, initialData?.movieToEdit?.docId]);
-
   useEffect(() => {
     if (isOpen) {
-      draftAppliedRef.current = false;
       clearErrors();
       setHoverRating(0);
-      setIsTouched(false);
     }
   }, [isOpen, clearErrors]);
 
@@ -172,7 +127,6 @@ export const useAddMovieForm = () => {
       setMovieExists(false);
       setStatus(initialData?.initialStatus ?? 'history');
       setSelectedGenreIds([]);
-      applySavedDraft();
 
       if (initialData?.tmdbId || initialData?.movie) {
         const id = initialData.tmdbId || initialData.movie?.id;
@@ -196,7 +150,6 @@ export const useAddMovieForm = () => {
             ...details,
           }));
           setSelectedGenreIds(details.genreIds);
-          applySavedDraft();
         };
         initTMDB();
       }
@@ -212,20 +165,7 @@ export const useAddMovieForm = () => {
     setTvTotalEpisodes,
     setTvEpisodesPerSeason,
     setTvIsCompleted,
-    applySavedDraft,
   ]);
-
-  useEffect(() => {
-    if (!isOpen || !draftStorageKey || !isTouched) return;
-    try {
-      sessionStorage.setItem(
-        draftStorageKey,
-        JSON.stringify({ formData, status, savedAt: Date.now() }),
-      );
-    } catch {
-      sessionStorage.removeItem(draftStorageKey);
-    }
-  }, [formData, status, isOpen, isTouched, draftStorageKey]);
 
   useEffect(() => {
     if (!isOpen || !isTVSeries || !uid || initialData?.movieToEdit) return;
@@ -351,7 +291,6 @@ export const useAddMovieForm = () => {
       );
       if (initialData?.onMovieAdded)
         initialData.onMovieAdded(initialData?.tmdbId || initialData?.movie?.id || Date.now());
-      if (draftStorageKey) sessionStorage.removeItem(draftStorageKey);
       if (isCurrent()) closeAddModal();
     } catch (error) {
       if (isCurrent()) showToast(MESSAGES.MOVIE.SAVE_ERROR, 'error');
@@ -361,74 +300,17 @@ export const useAddMovieForm = () => {
     }
   };
 
-  const isDirty = useMemo(() => {
-    if (!initialData?.movieToEdit) return isTouched;
-    const m = initialData.movieToEdit;
-
-    const isBasicDirty =
-      formData.title !== m.title ||
-      formData.title_vi !== (m.title_vi || '') ||
-      formData.runtime !== (m.runtime?.toString() || '') ||
-      formData.seasons !== (m.seasons?.toString() || '') ||
-      formData.rating !== (m.rating || 0) ||
-      formData.review !== (m.review || '') ||
-      formData.tagline !== (m.tagline || '') ||
-      formData.genres !== (m.genres || '') ||
-      formData.releaseDate !== (m.release_date || '') ||
-      formData.country !== (m.country || '') ||
-      formData.content !== (m.content || '') ||
-      status !== (m.status || 'history') ||
-      formData.is_review !== (m.is_review || false);
-
-    const d = normalizeDate(m.watched_at) || new Date();
-    const orig = toDateTimeInput(d);
-    const isTimeDirty =
-      status !== 'watchlist' && (formData.date !== orig.date || formData.time !== orig.time);
-
-    let isProgressDirty = false;
-    if (isTVSeries && m.progress) {
-      isProgressDirty =
-        tvProgress.currentSeason !== getSeasonParam(m) ||
-        tvProgress.currentEpisode !== m.progress.current_episode ||
-        tvProgress.isCompleted !== m.progress.is_completed;
-    }
-
-    const albumsDirty =
-      [...albumSync.selectedAlbumIds].sort().join('\n') !== [...initialAlbumIds].sort().join('\n');
-
-    return isBasicDirty || isTimeDirty || isProgressDirty || albumsDirty;
-  }, [
-    formData,
-    status,
-    initialData,
-    isTouched,
-    isTVSeries,
-    tvProgress.currentSeason,
-    tvProgress.currentEpisode,
-    tvProgress.isCompleted,
-    albumSync.selectedAlbumIds,
-    initialAlbumIds,
-  ]);
-
-  const touched =
-    <A extends unknown[]>(fn: (...args: A) => void) =>
-    (...args: A) => {
-      setIsTouched(true);
-      fn(...args);
-    };
-
   const readyToSave = canSubmit && (status !== 'history' || albumSync.ready);
   return {
     isOpen,
     initialData,
     closeAddModal,
     formData,
-    setFormData: touched(setFormData),
+    setFormData,
     status,
-    setStatus: touched(setStatus),
+    setStatus,
     manualMediaType,
-    setManualMediaType: touched(setManualMediaType),
-    isDirty,
+    setManualMediaType,
     isSubmitting,
     movieExists,
     ratingError,
@@ -445,11 +327,11 @@ export const useAddMovieForm = () => {
     retryTVProgress: tvProgress.retry,
     canSubmit: readyToSave,
     currentSeason: tvProgress.currentSeason,
-    setCurrentSeason: touched(tvProgress.setCurrentSeason),
+    setCurrentSeason: tvProgress.setCurrentSeason,
     currentEpisode: tvProgress.currentEpisode,
-    setCurrentEpisode: touched(tvProgress.setCurrentEpisode),
+    setCurrentEpisode: tvProgress.setCurrentEpisode,
     isCompleted: tvProgress.isCompleted,
-    setIsCompleted: touched(tvProgress.setIsCompleted),
+    setIsCompleted: tvProgress.setIsCompleted,
     resolvedSeasonCount: tvProgress.resolvedSeasonCount,
     totalEpisodes: tvProgress.totalEpisodes,
     episodesPerSeason: tvProgress.episodesPerSeason,
@@ -457,17 +339,17 @@ export const useAddMovieForm = () => {
     albumsLoading: albumSync.loading,
     albumsError: albumSync.error,
     retryAlbums: albumSync.retry,
-    setSelectedAlbumIds: touched(albumSync.setSelectedAlbumIds),
+    setSelectedAlbumIds: albumSync.setSelectedAlbumIds,
     showCreateAlbum: albumSync.showCreateAlbum,
     setShowCreateAlbum: albumSync.setShowCreateAlbum,
     newAlbumName: albumSync.newAlbumName,
-    setNewAlbumName: touched(albumSync.setNewAlbumName),
+    setNewAlbumName: albumSync.setNewAlbumName,
     creatingAlbum: albumSync.creatingAlbum,
     handleCreateAlbum: albumSync.handleCreateAlbum,
     handleSubmit,
     genreOptions: GENRE_OPTIONS,
     selectedGenreIds,
-    setSelectedGenreIds: touched(setSelectedGenreIds),
+    setSelectedGenreIds,
     isManualMode,
     isTVSeries,
     albums: albumSync.albums,
