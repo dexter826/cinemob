@@ -36,17 +36,3 @@ export function getVisibleProfileMovies(
 ): ProfileMovie[] {
   return movies.slice(0, Math.max(0, visibleCount));
 }
-
-export function getProfileMovieTypeCounts(movies: ProfileMovie[]): {
-  movieCount: number;
-  tvCount: number;
-} {
-  return movies.reduce(
-    (counts, movie) => {
-      if (movie.media_type === 'tv') counts.tvCount += 1;
-      else counts.movieCount += 1;
-      return counts;
-    },
-    { movieCount: 0, tvCount: 0 },
-  );
-}

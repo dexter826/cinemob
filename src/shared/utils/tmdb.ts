@@ -11,16 +11,6 @@ export const getSubTitleForTMDB = (movie: TMDBMovieResult): string => {
   return original && original !== main ? original : '';
 };
 
-export const getDisplayTitleForTMDB = (movie: TMDBMovieResult): string => {
-  const main = getMainTitleForTMDB(movie);
-  const sub = getSubTitleForTMDB(movie);
-  const hasVietnamese =
-    /[àáảãạâầấẩẫậăằắẳẵặèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵ]/i.test(main);
-
-  if (sub && hasVietnamese) return `${main} (${sub})`;
-  return main || sub;
-};
-
 export const getTMDBImageUrl = (path: string | null, size: string = 'w500'): string => {
   if (!path) return PLACEHOLDER_IMAGE;
   if (path.startsWith('http') || path.startsWith('data:')) return path;

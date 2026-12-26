@@ -30,17 +30,13 @@
     "@types/react": "^19.2.6",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^5.0.0",
-    "autoprefixer": "^10.4.22",
-    "baseline-browser-mapping": "^2.10.20",
     "eslint": "^10.11.0",
     "eslint-plugin-react-hooks": "^7.1.1",
-    "postcss": "^8.5.6",
     "prettier": "^3.9.9",
     "tailwindcss": "^4.1.17",
     "typescript": "~5.8.2",
     "typescript-eslint": "^8.70.1",
     "vite": "^6.2.0",
-    "vite-plugin-pwa": "^1.2.0",
-    "web-push": "^3.6.7"
+    "vite-plugin-pwa": "^1.2.0"
   }
 }
