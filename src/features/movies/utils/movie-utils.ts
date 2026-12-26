@@ -5,8 +5,6 @@ import { GENRE_TRANSLATIONS } from '@/constants/genres';
 const isVietnameseOrigin = (country: string): boolean =>
   ['Vietnam', 'Việt Nam', 'VN'].some((c) => country.includes(c));
 
-export const isWatchedMovie = (movie: Movie): boolean => (movie.status || 'history') === 'history';
-
 export const isSeriesInProgress = (movie: Movie): boolean =>
   movie.media_type === 'tv' && !!movie.progress && !movie.progress.is_completed;
 
